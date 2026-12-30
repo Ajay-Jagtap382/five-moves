@@ -12,7 +12,7 @@ You help the people of a small town with their problems: a tea stall that mixes 
 
 If you get stuck there is a hint, then a smaller version of the problem, then one good answer with its reasons. After that you build it again with something new in it. Finished levels come back after one day, three days and seven days.
 
-Stages 1 to 6 are playable, 72 levels. The interview hall is being built.
+All seven stages are playable: 74 levels, and an interview hall with 22 questions.
 
 ## Run it
 

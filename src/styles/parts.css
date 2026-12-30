@@ -774,3 +774,117 @@ pre {
   height: 40px;
   accent-color: var(--blue);
 }
+
+/* ---- the interview hall */
+.clock {
+  flex: none;
+  min-width: 58px;
+  padding: 7px 10px 5px;
+  border-radius: 10px;
+  background: var(--soft);
+  text-align: center;
+  font: 700 17px/1.2 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.clock.over {
+  background: light-dark(#ffd9d2, #5a2420);
+}
+.own-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.own-cards .card {
+  gap: 0;
+  padding: 6px;
+}
+.own-cards input,
+.own-cards textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  padding: 7px 8px 5px;
+}
+.own-cards input {
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 9px 9px 0 0;
+  font: 700 18px/1.2 var(--display);
+}
+.own-cards textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.own-cards .option {
+  text-align: center;
+}
+.notes ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.notes li {
+  margin-bottom: 6px;
+}
+.ticks.column {
+  display: grid;
+}
+.ticks.column label {
+  align-items: flex-start;
+  padding-top: 11px;
+}
+.ticks.column input {
+  flex: none;
+}
+.compare .plain {
+  font-weight: 400;
+}
+.hall-art {
+  height: min(46svh, 330px);
+  margin-bottom: 16px;
+  border-radius: 20px;
+}
+.room {
+  margin: 0 0 26px;
+}
+.page .room .go {
+  margin: 0 0 12px;
+}
+.turn {
+  margin: 0 28px 8px 0;
+  padding: 9px 13px 7px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.turn.you {
+  margin: 0 0 8px 28px;
+  background: var(--blue-soft);
+}
+.turn small {
+  display: block;
+  color: var(--dim);
+  font-weight: 600;
+}
+.plain-list {
+  padding-left: 20px;
+}
+.plain-list li {
+  margin-bottom: 8px;
+}
+.hall-door {
+  display: block;
+  margin: 18px 0 30px;
+  padding: 16px 18px 13px;
+  border-radius: 20px;
+  background: #22335a;
+  color: #fff;
+  text-decoration: none;
+}
+.hall-door b {
+  display: block;
+  font: 700 21px/1.2 var(--display);
+}
+.hall-door small {
+  font-size: 15px;
+  color: #cbd8ee;
+}

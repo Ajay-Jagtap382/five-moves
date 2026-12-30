@@ -53,6 +53,8 @@ import { rightOrAvailable } from './stage5/9-right-or-available';
 import { whoAreYou } from './stage5/10-who-are-you';
 import { isItHealthy } from './stage5/11-is-it-healthy';
 import { resultsDay } from './stage5/12-results-day';
+import { toolBench } from './stage7/1-tool-bench';
+import { threeAnswers } from './stage7/2-three-answers';
 import { shortLinks } from './stage6/1-short-links';
 import { newsFeed } from './stage6/2-news-feed';
 import { chat } from './stage6/3-chat';
@@ -144,6 +146,8 @@ export const LEVELS: Level[] = [
   sharedCache,
   messageQueue,
   twoRegions,
+  toolBench,
+  threeAnswers,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 
@@ -174,5 +178,5 @@ export const STAGES = [
   { number: 4, name: 'One tap', about: 'Servers, tables, numbers, cache', levels: 11 },
   { number: 5, name: 'When it goes wrong', about: 'Copies, queues, paying once, dead parts', levels: 12 },
   { number: 6, name: 'Big systems', about: 'Chat, news feed, video, ride sharing', levels: 18 },
-  { number: 7, name: 'Interview hall', about: 'Any question, on a clock, with an interviewer', levels: 0 },
+  { number: 7, name: 'Before the hall', about: 'Five tools, and the ear of an interviewer', levels: 2 },
 ];

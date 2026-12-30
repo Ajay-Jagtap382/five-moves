@@ -106,13 +106,16 @@ export function TownPage() {
           </>
         ) : (
           <>
-            <h2>Stage {here} is done</h2>
+            <h2>The interview hall is open</h2>
             <p>
               {soon
                 ? `Your next check is on ${new Date(soon).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}.`
                 : 'You know all of it, on three different days.'}{' '}
-              Stage {here + 1} is being built.
+              Until then: any question, with a clock, and nobody helps.
             </p>
+            <button type="button" className="go" onClick={() => go('/hall')}>
+              Go in
+            </button>
           </>
         )}
       </section>
@@ -152,17 +155,13 @@ export function TownPage() {
             </ol>
           </details>
         ))}
-        <h2 className="stage-name">Then</h2>
-        <ol className="stages">
-          {STAGES.slice(ready.length).map((s) => (
-            <li key={s.number}>
-              <b>
-                {s.number}. {s.name}
-              </b>
-              <small>{s.about}</small>
-            </li>
-          ))}
-        </ol>
+        <a className="hall-door" href="#/hall">
+          <b>Interview hall</b>
+          <small>
+            22 questions, three rooms, one interviewer. From stage 3 on for classes, after stage 6 for big
+            systems
+          </small>
+        </a>
       </section>
       {!progress.isSaved() && (
         <p className="warn">

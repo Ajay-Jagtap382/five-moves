@@ -49,6 +49,8 @@ function changeLevel(id: string, edit: (level: LevelProgress) => Partial<LevelPr
   change({ ...current, levels: { ...current.levels, [id]: next } });
 }
 
+export const hallId = (question: string) => `hall/${question}`;
+
 export const progress = {
   get: () => current,
   isSaved: () => saved,
@@ -57,6 +59,12 @@ export const progress = {
   finish: (id: string) => changeLevel(id, (l) => ({ step: 0, done: l.done ?? Date.now() })),
   check: (id: string, number: number, result: Check) =>
     changeLevel(id, (l) => ({ checks: { ...l.checks, [number]: result } })),
+  /** A round in the interview hall. It is kept like a level, with one check for each round. */
+  round: (id: string, counts: boolean) =>
+    changeLevel(hallId(id), (l) => ({
+      done: l.done ?? Date.now(),
+      checks: { ...l.checks, [Object.keys(l.checks).length]: { at: Date.now(), alone: counts } },
+    })),
   note: (id: string, text: string) =>
     change({ ...current, notes: { ...current.notes, [id]: { text, changed: Date.now() } } }),
   /** Joins progress from the cloud. Nothing on this device is lost. */

@@ -202,7 +202,8 @@ pre {
   .table:has(.cards),
   .table:has(.workers),
   .table:has(.toy),
-  .table:has(.deck) {
+  .table:has(.deck),
+  .table[data-place='hall'] {
     grid-template-rows: auto minmax(110px, 20svh) minmax(0, 1fr);
   }
 }

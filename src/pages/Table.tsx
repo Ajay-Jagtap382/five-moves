@@ -22,10 +22,28 @@ interface Props {
   setup?: Play;
   onNext: () => void;
   onHelp: () => void;
+  /** Where the cross leads to. */
+  home?: string;
+  /** Stands in the corner instead of the Java button. */
+  corner?: ReactNode;
   children: ReactNode;
 }
 
-export function Table({ levelId, title, place, stepKey, move, far, setup, onNext, onHelp, children }: Props) {
+export function Table(props: Props) {
+  const {
+    levelId,
+    title,
+    place,
+    stepKey,
+    move,
+    far,
+    setup,
+    onNext,
+    onHelp,
+    home = '#/',
+    corner,
+    children,
+  } = props;
   const [take, setTake] = useState(0);
   const [java, setJava] = useState(false);
   const stage = useRef<Stage | null>(null);
@@ -69,9 +87,9 @@ export function Table({ levelId, title, place, stepKey, move, far, setup, onNext
 
   return (
     <DeskContext.Provider value={desk}>
-      <main className="table">
+      <main className="table" data-place={place}>
         <header className="top">
-          <a className="back" href="#/" aria-label="Back to the town">
+          <a className="back" href={home} aria-label="Leave">
             ✕
           </a>
           {move ? (
@@ -85,9 +103,11 @@ export function Table({ levelId, title, place, stepKey, move, far, setup, onNext
           ) : (
             <b className="top-title">{title}</b>
           )}
-          <button type="button" className="java-button" onClick={() => setJava(true)}>
-            Java
-          </button>
+          {corner ?? (
+            <button type="button" className="java-button" onClick={() => setJava(true)}>
+              Java
+            </button>
+          )}
           <i className="far" style={{ width: `${far * 100}%` }} />
         </header>
         <Scene place={place} take={take} onReady={onReady} />

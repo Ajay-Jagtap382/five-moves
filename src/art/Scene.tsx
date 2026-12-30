@@ -6,6 +6,7 @@ import { board, chess, laundry, parking, post, tools, vending } from './scenes-s
 import { cafe, cards, cinema, clinic, gate, kitchen } from './scenes-stage3';
 import { net, net2 } from './scenes-stage4';
 import { cities, ring, watch } from './scenes-stage5';
+import { hall } from './scenes-hall';
 import { squares } from './scenes-stage6';
 
 export const PLACES = {
@@ -36,6 +37,7 @@ export const PLACES = {
   watch,
   cities,
   squares,
+  hall,
 };
 export type Place = keyof typeof PLACES;
 

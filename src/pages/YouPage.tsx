@@ -61,7 +61,10 @@ export function YouPage() {
   const file = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
   const [sure, setSure] = useState(false);
-  const checks = Object.values(levels).flatMap((l) => Object.values(l.checks));
+  const checks = LEVELS.flatMap((l) => Object.values(levels[l.id]?.checks ?? {}));
+  const rounds = Object.keys(levels)
+    .filter((id) => id.startsWith('hall/'))
+    .flatMap((id) => Object.values(levels[id].checks));
 
   const save = () => {
     const url = URL.createObjectURL(
@@ -100,6 +103,14 @@ export function YouPage() {
           <dd>{checks.filter((c) => c.alone).length}</dd>
           <dt>times alone, on a later day</dt>
         </div>
+        {rounds.length > 0 && (
+          <div>
+            <dd>
+              {rounds.filter((r) => r.alone).length} <small>of {rounds.length}</small>
+            </dd>
+            <dt>rounds in the hall that counted</dt>
+          </div>
+        )}
       </dl>
       <p className="small">
         The second number is the one that counts. It shows what you still know after days.
@@ -114,7 +125,7 @@ export function YouPage() {
         return (
           <div className="quote" key={key}>
             <small>
-              {LEVELS.find((l) => l.id === id)?.title}: {title}
+              {LEVELS.find((l) => l.id === id)?.title ?? 'Interview hall'}: {title}
             </small>
             <p>{note.text}</p>
           </div>
