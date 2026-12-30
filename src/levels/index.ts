@@ -41,6 +41,18 @@ import { saleDay } from './stage4/8-sale-day';
 import { allOrNothing } from './stage4/9-all-or-nothing';
 import { pictures } from './stage4/10-pictures';
 import { noticeBoard } from './stage4/11-notice-board';
+import { secondDatabase } from './stage5/1-second-database';
+import { splitting } from './stage5/2-splitting';
+import { oneMoreMachine } from './stage5/3-ring';
+import { slowJobs } from './stage5/4-slow-jobs';
+import { payOnce } from './stage5/5-pay-once';
+import { twoServers } from './stage5/6-two-servers';
+import { oneOrMany } from './stage5/7-one-or-many';
+import { deadPart } from './stage5/8-dead-part';
+import { rightOrAvailable } from './stage5/9-right-or-available';
+import { whoAreYou } from './stage5/10-who-are-you';
+import { isItHealthy } from './stage5/11-is-it-healthy';
+import { resultsDay } from './stage5/12-results-day';
 
 export const LEVELS: Level[] = [
   teaStall,
@@ -85,6 +97,18 @@ export const LEVELS: Level[] = [
   allOrNothing,
   pictures,
   noticeBoard,
+  secondDatabase,
+  splitting,
+  oneMoreMachine,
+  slowJobs,
+  payOnce,
+  twoServers,
+  oneOrMany,
+  deadPart,
+  rightOrAvailable,
+  whoAreYou,
+  isItHealthy,
+  resultsDay,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 

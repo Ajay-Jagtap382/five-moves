@@ -108,7 +108,7 @@ describe.each(lines)('Java line: $name', ({ step }) => {
   });
   it('does not take a line without its semicolon or brace, and says so', () => {
     const without = checkLine(step, step.answer.replace(/[;{]\s*\}?$/, ''));
-    if (!step.answer.endsWith('{')) expect(without.ok).toBe(false);
+    if (/[;}]$/.test(step.answer)) expect(without.ok).toBe(false);
   });
   it('does not take an empty or unrelated line', () => {
     expect(checkLine(step, 'x').ok).toBe(false);

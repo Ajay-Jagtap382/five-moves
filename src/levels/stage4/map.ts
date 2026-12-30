@@ -82,7 +82,7 @@ export const crowd =
   };
 /** The crowd runs into a part, and the part gives up. */
 export const flood =
-  (cross: 'x1' | 'xc' | 'xdb', what: string, ...way: Spot[]): Play =>
+  (cross: 'x1' | 'xc' | 'xdb' | 'xpart', what: string, ...way: Spot[]): Play =>
   async (s) => {
     await run(s, way, 'many', 380);
     s.bump(what);

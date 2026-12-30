@@ -70,7 +70,9 @@ export function AskView({ step }: { step: AskStep }) {
         <h2>
           <Text>{step.title}</Text>
         </h2>
-        <p>{step.own.lead}</p>
+        <p>
+          <Text>{step.own.lead}</Text>
+        </p>
         <label className="field">
           Your question
           <textarea
@@ -159,7 +161,9 @@ export function AskView({ step }: { step: AskStep }) {
     return (
       <>
         <h2>One thing you say yourself</h2>
-        <p>{notes.assumeLead}</p>
+        <p>
+          <Text>{notes.assumeLead}</Text>
+        </p>
         <div className="options">
           {options.map((o) => (
             <Option key={o.text} onClick={() => void build({ question: o.question, good: o.good })}>
@@ -178,7 +182,9 @@ export function AskView({ step }: { step: AskStep }) {
       <h2>
         <Text>{step.title}</Text>
       </h2>
-      <p>{step.lead}</p>
+      <p>
+        <Text>{step.lead}</Text>
+      </p>
       <div className="options">
         {step.questions.map((q, i) => {
           const open = asked.includes(i);
@@ -373,7 +379,9 @@ export function TrimView({ step }: { step: TrimStep }) {
       <h2>
         <Text>{step.title}</Text>
       </h2>
-      <p>{ready ? step.done : step.lead}</p>
+      <p>
+        <Text>{ready ? step.done : step.lead}</Text>
+      </p>
       <div className="parts">
         {step.parts
           .filter((p) => !gone.includes(p.name))
@@ -583,7 +591,9 @@ export function ExplainView({ step }: { step: ExplainStep }) {
       <h2>
         <Text>{step.title}</Text>
       </h2>
-      <p>{step.lead}</p>
+      <p>
+        <Text>{step.lead}</Text>
+      </p>
       <label className="field">
         Your words
         <textarea

@@ -140,7 +140,9 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
               {i + 1}. <Text>{w.name}</Text>
             </Option>
           ))}
-          <Option onClick={() => void test(holds)}>It holds in all {holds}</Option>
+          <Option onClick={() => void test(holds)}>
+            {holds > 1 ? `It holds in all ${holds}` : 'It holds'}
+          </Option>
         </div>
         <Foot>
           <Quiet onClick={() => setPhase('place')}>Change it first</Quiet>
@@ -237,7 +239,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
     const alone = tests === 1 && !helped;
     return (
       <>
-        <h2>{again ? 'You built it again' : `It holds in all ${holds}`}</h2>
+        <h2>{again ? 'You built it again' : holds > 1 ? `It holds in all ${holds}` : 'It holds'}</h2>
         <p>
           {guess === holds ? 'You said so. ' : 'It is stronger than you thought. '}
           <Text>{design.passed}</Text>
