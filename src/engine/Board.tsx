@@ -50,7 +50,7 @@ export function Board({ design, placed, names, onPlace, onName }: Props) {
   return (
     <>
       {loose.length > 0 && (
-        <div className={`tray ${loose.length > 6 ? 'many' : ''}`}>
+        <div className={`tray board ${loose.length > 6 ? 'many' : ''}`}>
           {loose.map((f) => fact(f.id, f.label))}
         </div>
       )}

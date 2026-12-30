@@ -13,6 +13,14 @@ const PAIRS: [string, string, string][] = [
   ['for (const line of lines)', 'for (Line line : lines)', 'Read `:` as “of”.'],
   ['7 / 2 is 3.5', '7 / 2 is 3', 'Two whole numbers give a whole number.'],
   ['a === b, for text', 'a.equals(b)', 'For text, `==` asks if it is the same object.'],
+  [
+    'Map<number, number>',
+    'Map<Integer, Integer>',
+    'In pointed brackets, Java writes `Integer` and not `int`.',
+  ],
+  ["type Step = 'a' | 'b'", 'enum Step { A, B }', 'A fixed list of names. You write `Step.A`.'],
+  ['Ticket | undefined', 'Optional<Ticket>', 'A box with one ticket or nothing in it.'],
+  ['x => x + 1', 'x -> x + 1', 'The arrow has one line, not two.'],
   ['undefined and null', 'null', 'Calling a method on `null` stops the program.'],
 ];
 const WORDS: [string, string, string][] = [
@@ -23,6 +31,17 @@ const WORDS: [string, string, string][] = [
   ['interface', 'a promise: “I have these methods”', '1.5'],
   ['LocalDate', 'a day', '1.7'],
   ['next++', 'gives the number, then adds one', '1.8'],
+  ['getOrDefault', 'look it up, or take this if it isn’t there', '2.1'],
+  ['a % b', 'what is left after dividing', '2.1'],
+  ['a ? b : c', 'if a, then b, else c', '2.2'],
+  ['LocalDateTime', 'a day and a time', '2.3'],
+  ['extends', 'is a kind of', '2.5'],
+  ['super(…)', 'run the parent’s constructor first', '2.5'],
+  ['try, catch', 'try this, and if it fails, do that', '2.6'],
+  ['switch', 'one answer for each case', '2.7'],
+  ['throw', 'stop here with an error', '2.7'],
+  ['static', 'belongs to the class, not to one object', '2.7'],
+  ['record', 'a small class, where equal values count as the same', '2.10'],
 ];
 
 function Sheet() {
@@ -46,7 +65,7 @@ function Sheet() {
           </div>
         ))}
       </div>
-      <h3>Words you meet in this stage</h3>
+      <h3>Words, and the level where you meet them</h3>
       <dl className="words">
         {WORDS.map(([word, means, level]) => (
           <div key={word}>

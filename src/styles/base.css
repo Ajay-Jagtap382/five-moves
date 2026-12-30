@@ -204,7 +204,7 @@ pre {
   }
 }
 @media (max-width: 899px) {
-  .tray {
+  .tray.board {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -329,7 +329,7 @@ pre {
   width: 100%;
   max-height: 38svh;
 }
-.now {
+section.now {
   background: var(--sheet);
   border-radius: 20px;
   padding: 20px 18px 12px;
@@ -337,15 +337,38 @@ pre {
   display: grid;
   justify-items: center;
 }
-.now > * {
+section.now > * {
   justify-self: stretch;
 }
-.now .quiet {
+section.now .quiet {
   justify-self: center;
   text-align: center;
 }
 .stage-name {
   font-size: 20px;
+}
+.stage {
+  border-top: 0;
+  padding: 0;
+}
+.stage summary {
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 44px;
+  list-style: none;
+}
+.stage summary::-webkit-details-marker {
+  display: none;
+}
+.stage summary small {
+  font-family: 'Overpass', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--blue);
 }
 .levels,
 .stages {
@@ -433,7 +456,7 @@ pre {
   .town-art svg {
     max-height: 52vh;
   }
-  .now {
+  section.now {
     grid-column: 1;
     align-self: start;
     padding: 24px;

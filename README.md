@@ -12,7 +12,7 @@ You help the people of a small town with their problems: a tea stall that mixes 
 
 If you get stuck there is a hint, then a smaller version of the problem, then one good answer with its reasons. After that you build it again with something new in it. Finished levels come back after one day, three days and seven days.
 
-Stage 1 is playable. The other stages are being built.
+Stages 1 and 2 are playable, 21 levels. The other stages are being built.
 
 ## Run it
 

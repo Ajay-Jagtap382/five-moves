@@ -97,14 +97,17 @@
   border-radius: 2px;
 }
 /* the town grows with you */
-.town-art #t1,
-.town-art #t2,
-.town-art #t3,
-.town-art #t4,
-.town-art #t5,
-.town-art #t6,
-.town-art[data-built='false'] #t0 {
+.town-art g[id^='t'] {
   opacity: 0;
+}
+.town-art[data-built~='1'] #t0,
+.town-art[data-built~='2'] #t1,
+.town-art[data-built~='3'] #t2,
+.town-art[data-built~='4'] #t3,
+.town-art[data-built~='5'] #t4,
+.town-art[data-built~='6'] #t5,
+.town-art[data-built~='7'] #t6 {
+  opacity: 1;
 }
 @media (prefers-color-scheme: dark) {
   .scene-art svg,

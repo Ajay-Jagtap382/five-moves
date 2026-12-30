@@ -8,6 +8,18 @@ import { liftClient } from './stage1/6-lift-client';
 import { gymOnPaper } from './stage1/7-gym-on-paper';
 import { secondCounter } from './stage1/8-second-counter';
 import { shoeCounter } from './stage1/9-shoe-counter';
+import { snakeAndLadder } from './stage2/1-snake-and-ladder';
+import { vendingMachine } from './stage2/2-vending-machine';
+import { parkingLot } from './stage2/3-parking-lot';
+import { library } from './stage2/4-library';
+import { referenceShelf } from './stage2/5-reference-shelf';
+import { notifications } from './stage2/6-notifications';
+import { vehicleFactory } from './stage2/7-vehicle-factory';
+import { coffeeShop } from './stage2/8-coffee-shop';
+import { patternShelf } from './stage2/9-pattern-shelf';
+import { liftSystem } from './stage2/10-lift';
+import { laundryShop } from './stage2/11-laundry';
+import { chessClock } from './stage2/12-chess-clock';
 
 export const LEVELS: Level[] = [
   teaStall,
@@ -19,6 +31,18 @@ export const LEVELS: Level[] = [
   gymOnPaper,
   secondCounter,
   shoeCounter,
+  snakeAndLadder,
+  vendingMachine,
+  parkingLot,
+  library,
+  referenceShelf,
+  notifications,
+  vehicleFactory,
+  coffeeShop,
+  patternShelf,
+  liftSystem,
+  laundryShop,
+  chessClock,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 
@@ -36,7 +60,7 @@ export function checkDesign(level: Level, number: number): Design {
   return main;
 }
 
-/** The whole road. Only stage 1 can be played so far. */
+/** The whole road. A stage with levels in LEVELS can be played. */
 export const STAGES = [
   { number: 1, name: 'First steps', about: 'Small problems become classes', levels: 9 },
   { number: 2, name: 'Whole problems', about: 'Snake and ladder, parking lot, library, lift', levels: 12 },

@@ -138,6 +138,8 @@ export interface FollowStep extends StepBase {
     title: string;
     question: string;
     options: { label: string; right?: boolean; says?: string }[];
+    /** False: the answer is no fact to write down. */
+    note?: false;
     play?: Play;
   }[];
 }

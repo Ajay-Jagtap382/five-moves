@@ -260,11 +260,13 @@ export function FollowView({ step }: { step: FollowStep }) {
       <div className="slip">
         <small>What we must write down</small>
         <div className="tray">
-          {got.map((g) => (
-            <span className="fact" key={g}>
-              {g}
-            </span>
-          ))}
+          {got
+            .filter((_, i) => step.stops[i].note !== false)
+            .map((g) => (
+              <span className="fact" key={g}>
+                {g}
+              </span>
+            ))}
         </div>
       </div>
       <Foot label={at === step.stops.length - 1 ? 'Go on' : 'Next stop'} disabled={!found} onClick={go} />

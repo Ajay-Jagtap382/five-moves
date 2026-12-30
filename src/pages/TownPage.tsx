@@ -3,6 +3,7 @@ import { town } from '../art/scenes';
 import { LEVELS, STAGES } from '../levels';
 import { nextCheck } from '../progress/model';
 import type { LevelProgress } from '../progress/model';
+import type { Level } from '../engine/types';
 import { progress, useProgress } from '../progress/store';
 import { go } from '../router';
 
@@ -25,7 +26,12 @@ export function TownPage() {
     return check && check.due <= now;
   });
   const next = LEVELS.find((l) => !levels[l.id]?.done);
-  const done = LEVELS.filter((l) => levels[l.id]?.done).length;
+  const stageOf = (l: Level) => Number(l.id.split('.')[0]);
+  const built = STAGES.filter((s) => LEVELS.some((l) => stageOf(l) === s.number && levels[l.id]?.done));
+  const ready = STAGES.filter((s) => LEVELS.some((l) => stageOf(l) === s.number));
+  const here = next ? stageOf(next) : ready[ready.length - 1].number;
+  /** The first level of a new stage, not opened yet: a good moment to look back. */
+  const newStage = next && here > 1 && next.id.endsWith('.1') && !levels[next.id]?.step;
   const first = !Object.keys(levels).length;
   const soon = LEVELS.map((l) => nextCheck(levels[l.id])?.due ?? 0)
     .filter((d) => d > now)
@@ -40,7 +46,12 @@ export function TownPage() {
           <a href="#/you">You</a>
         </nav>
       </header>
-      <div className="town-art" data-built={done > 0} dangerouslySetInnerHTML={picture} aria-hidden="true" />
+      <div
+        className="town-art"
+        data-built={built.map((s) => s.number).join(' ')}
+        dangerouslySetInnerHTML={picture}
+        aria-hidden="true"
+      />
       <section className="now">
         {first ? (
           <>
@@ -69,6 +80,18 @@ export function TownPage() {
               </a>
             )}
           </>
+        ) : newStage ? (
+          <>
+            <h2>Stage {here - 1} is done</h2>
+            <p>
+              {here === 2
+                ? 'Now ten minutes on paper again, with a new problem: “Design a stand that rents out bicycles.” Put it next to your first sheet. Can you see what you do now that you didn’t do then?'
+                : 'Take a day off, or go straight on. Your old clients come back for a check either way.'}
+            </p>
+            <button type="button" className="go" onClick={() => go(`/play/${next.id}`)}>
+              Stage {here}: {next.title}
+            </button>
+          </>
         ) : next ? (
           <>
             <h2>
@@ -83,45 +106,55 @@ export function TownPage() {
           </>
         ) : (
           <>
-            <h2>Stage 1 is done</h2>
+            <h2>Stage {here} is done</h2>
             <p>
               {soon
                 ? `Your next check is on ${new Date(soon).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}.`
                 : 'You know all of it, on three different days.'}{' '}
-              Stage 2 is being built.
+              Stage {here + 1} is being built.
             </p>
           </>
         )}
       </section>
       <section>
-        <h2 className="stage-name">1. First steps</h2>
-        <ol className="levels">
-          {LEVELS.map((l) => {
-            const m = mark(levels[l.id]);
-            const isDue = due.includes(l);
-            return (
-              <li key={l.id}>
-                <a href={`#/play/${l.id}`} className={l === next ? 'next' : ''}>
-                  <i className={levels[l.id]?.done ? 'mark done' : 'mark'} aria-hidden="true">
-                    {m.sign || l.id.split('.')[1]}
-                  </i>
-                  <span>
-                    <b>{l.title}</b>
-                    <small>{m.text ? `${l.fresh}, ${m.text}` : l.fresh}</small>
-                  </span>
-                </a>
-                {isDue && (
-                  <a className="due" href={`#/check/${l.id}`}>
-                    Check
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        {ready.map((s) => (
+          <details key={s.number} className="stage" open={s.number === here}>
+            <summary>
+              {s.number}. {s.name}
+              <small>
+                {LEVELS.filter((l) => stageOf(l) === s.number && levels[l.id]?.done).length} of{' '}
+                {LEVELS.filter((l) => stageOf(l) === s.number).length}
+              </small>
+            </summary>
+            <ol className="levels">
+              {LEVELS.filter((l) => stageOf(l) === s.number).map((l) => {
+                const m = mark(levels[l.id]);
+                const isDue = due.includes(l);
+                return (
+                  <li key={l.id}>
+                    <a href={`#/play/${l.id}`} className={l === next ? 'next' : ''}>
+                      <i className={levels[l.id]?.done ? 'mark done' : 'mark'} aria-hidden="true">
+                        {m.sign || l.id.split('.')[1]}
+                      </i>
+                      <span>
+                        <b>{l.title}</b>
+                        <small>{m.text ? `${l.fresh}, ${m.text}` : l.fresh}</small>
+                      </span>
+                    </a>
+                    {isDue && (
+                      <a className="due" href={`#/check/${l.id}`}>
+                        Check
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ))}
         <h2 className="stage-name">Then</h2>
-        <ol className="stages" start={2}>
-          {STAGES.slice(1).map((s) => (
+        <ol className="stages">
+          {STAGES.slice(ready.length).map((s) => (
             <li key={s.number}>
               <b>
                 {s.number}. {s.name}

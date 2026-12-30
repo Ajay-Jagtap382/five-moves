@@ -1,6 +1,6 @@
 // Small scenes that several levels share.
 import type { Stage } from '../art/Stage';
-import type { Fail, Play } from '../engine/types';
+import type { Fact, Fail, Play, Smaller } from '../engine/types';
 
 export const fail = (wave: number, see: string, why: string, play?: Play): Fail => ({ wave, see, why, play });
 
@@ -71,3 +71,52 @@ export const threeForOneCup =
     s.say('imran', 'But that’s my number!');
     await s.wait(1300);
   };
+
+/** Shows parts of the picture, waits a moment, and goes on. */
+export const see =
+  (...ids: string[]): Play =>
+  async (s) => {
+    s.show(...ids);
+    await s.wait(700);
+  };
+
+/** A smaller problem: the story, the right way, and the ways that don't work. Each is [label, note, reply]. */
+export const small = (
+  story: string,
+  right: [string, string, string],
+  ...others: [string, string, string][]
+): Smaller => ({
+  story,
+  options: [
+    { label: right[0], note: right[1], says: right[2], right: true },
+    ...others.map(([label, note, says]) => ({ label, note, says })),
+  ],
+});
+/** For a design that is played after the answer: there, nobody makes it smaller. */
+export const noSmaller: Smaller = { story: '', options: [] };
+
+/** One fact on a board. */
+export const put = (
+  id: string,
+  label: string,
+  good: string,
+  hint: string,
+  wrong: Record<string, Fail>,
+  smaller: Smaller = noSmaller,
+  alsoGood?: string[],
+): Fact => ({ id, label, good, hint, wrong, smaller, ...(alsoGood && { alsoGood }) });
+
+/** One decision with its own answers, each as [id, label]. */
+export const decide = (
+  id: string,
+  label: string,
+  choices: [string, string][],
+  good: string,
+  hint: string,
+  wrong: Record<string, Fail>,
+  smaller: Smaller = noSmaller,
+  alsoGood?: string[],
+): Fact => ({
+  ...put(id, label, good, hint, wrong, smaller, alsoGood),
+  choices: choices.map(([choice, text]) => ({ id: choice, label: text })),
+});

@@ -2,8 +2,25 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Stage } from './Stage';
 import { books, lift, plug, shoes, tea } from './scenes';
 import { counters, gym } from './scenes-more';
+import { board, chess, laundry, parking, post, tools, vending } from './scenes-stage2';
 
-export const PLACES = { tea: () => tea(), coffee: () => tea(true), gym, books, plug, lift, counters, shoes };
+export const PLACES = {
+  tea: () => tea(),
+  coffee: () => tea(true),
+  gym,
+  books,
+  plug,
+  lift,
+  counters,
+  shoes,
+  board,
+  vending,
+  parking,
+  post,
+  tools,
+  laundry,
+  chess,
+};
 export type Place = keyof typeof PLACES;
 
 interface Props {
