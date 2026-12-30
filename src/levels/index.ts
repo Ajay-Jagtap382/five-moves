@@ -53,6 +53,23 @@ import { rightOrAvailable } from './stage5/9-right-or-available';
 import { whoAreYou } from './stage5/10-who-are-you';
 import { isItHealthy } from './stage5/11-is-it-healthy';
 import { resultsDay } from './stage5/12-results-day';
+import { shortLinks } from './stage6/1-short-links';
+import { newsFeed } from './stage6/2-news-feed';
+import { chat } from './stage6/3-chat';
+import { video } from './stage6/4-video';
+import { rideSharing } from './stage6/5-ride-sharing';
+import { ticketSale } from './stage6/6-ticket-sale';
+import {
+  crawler,
+  fileSync,
+  jobScheduler,
+  ledger,
+  manyNotifications,
+  sharedLimiter,
+  suggestions,
+} from './stage6/short-systems';
+import { onlineExam } from './stage6/exam';
+import { keyValueStore, messageQueue, sharedCache, twoRegions } from './stage6/extra-rooms';
 
 export const LEVELS: Level[] = [
   teaStall,
@@ -109,6 +126,24 @@ export const LEVELS: Level[] = [
   whoAreYou,
   isItHealthy,
   resultsDay,
+  shortLinks,
+  newsFeed,
+  chat,
+  video,
+  rideSharing,
+  ticketSale,
+  sharedLimiter,
+  manyNotifications,
+  suggestions,
+  fileSync,
+  crawler,
+  ledger,
+  jobScheduler,
+  onlineExam,
+  keyValueStore,
+  sharedCache,
+  messageQueue,
+  twoRegions,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 
@@ -138,6 +173,6 @@ export const STAGES = [
   },
   { number: 4, name: 'One tap', about: 'Servers, tables, numbers, cache', levels: 11 },
   { number: 5, name: 'When it goes wrong', about: 'Copies, queues, paying once, dead parts', levels: 12 },
-  { number: 6, name: 'Big systems', about: 'Chat, news feed, video, ride sharing', levels: 13 },
+  { number: 6, name: 'Big systems', about: 'Chat, news feed, video, ride sharing', levels: 18 },
   { number: 7, name: 'Interview hall', about: 'Any question, on a clock, with an interviewer', levels: 0 },
 ];

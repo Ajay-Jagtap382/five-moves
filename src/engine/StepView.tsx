@@ -5,6 +5,7 @@ import { AskView, ExplainView, FollowView, PickView, ReadView, SayView, TrimView
 import type { Step } from './types';
 import { SearchView, SumView } from './numbers';
 import { RaceView } from './RaceView';
+import { FilmView, GateView } from './ToyView';
 import { WorkView } from './WorkView';
 
 /** Shows a step with the view that belongs to its type. */
@@ -37,6 +38,10 @@ export function StepView({ step }: { step: Step }) {
       return <RaceView step={step} />;
     case 'work':
       return <WorkView step={step} />;
+    case 'film':
+      return <FilmView step={step} />;
+    case 'gate':
+      return <GateView step={step} />;
     case 'explain':
       return <ExplainView step={step} />;
   }

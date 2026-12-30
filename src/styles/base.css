@@ -201,6 +201,7 @@ pre {
 @media (max-width: 899px) and (max-height: 800px) {
   .table:has(.cards),
   .table:has(.workers),
+  .table:has(.toy),
   .table:has(.deck) {
     grid-template-rows: auto minmax(110px, 20svh) minmax(0, 1fr);
   }

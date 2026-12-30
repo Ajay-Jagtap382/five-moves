@@ -18,6 +18,8 @@ export interface More extends Parts {
   part?: string;
   /** Other words on the labels, by the id of the label. */
   names?: Record<string, string>;
+  /** The price, for maps with more parts than the picture can show. */
+  coins?: number;
 }
 export const price = (p: More) => basePrice(p) + 4 * (p.copies ?? 0) + (p.queue ? 1 : 0) + (p.worker ? 1 : 0);
 

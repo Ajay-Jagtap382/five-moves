@@ -697,3 +697,80 @@ pre {
   color: var(--navy);
   font-weight: 700;
 }
+
+/* ---- the toys of stage 6 */
+.saved {
+  margin-bottom: 4px;
+}
+.tank {
+  height: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--soft);
+}
+.tank i {
+  display: block;
+  height: 100%;
+  background: #ffc52e;
+  transition: width 0.4s;
+}
+.trip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  height: 74px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.trip li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 5px solid var(--soft);
+  font-size: 14px;
+}
+.trip li i {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  background: var(--blue-soft);
+}
+.trip li.next {
+  border-color: var(--blue);
+}
+.trip li.low {
+  border-color: #f2a03d;
+}
+.trip li.medium {
+  border-color: #ffc52e;
+}
+.trip li.high {
+  border-color: #12b39c;
+}
+.qualities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.qualities .option {
+  padding: 10px 6px;
+  text-align: center;
+}
+.qualities small {
+  display: block;
+}
+.gate {
+  display: block;
+  margin-bottom: 14px;
+}
+.gate b {
+  font-size: 1.6em;
+}
+.gate input {
+  width: 100%;
+  height: 40px;
+  accent-color: var(--blue);
+}

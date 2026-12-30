@@ -216,7 +216,7 @@ const map = (big: boolean) => {
         shd(cx - 0.4, cy - 0.4, 0.8, 0.8, 0.4) +
           box(cx - 0.42, cy - 0.42, 0, 0.84, 0.84, 0.6, YEL) +
           at(cx, cy, 0.95, '<path d="M2-9l-8 10h5l-2 8 9-11h-5z" fill="#c98a12"/>') +
-          label(cx, cy, 1.55, 'Cache'),
+          label(cx, cy, 1.55, 'Cache', '#ffffff', 'tcache', big ? 72 : 0),
         0,
       ) + // prettier-ignore
       extra.front +

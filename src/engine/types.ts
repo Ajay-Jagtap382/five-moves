@@ -2,6 +2,7 @@
 // folder plays them. To add a level, write one file. Nothing here has to change.
 import type { Place } from '../art/Scene';
 import type { Stage } from '../art/Stage';
+import type { Quality } from './toys';
 
 /** The five moves, the same order in every design question. */
 export const MOVES = ['Ask', 'Follow', 'Place', 'Break', 'Explain'] as const;
@@ -275,7 +276,33 @@ export interface SearchStep extends StepBase {
   done: (looks: number) => string;
 }
 
+/** A film on the metro: choose the quality of each piece, with a signal that comes and goes. */
+export interface FilmStep extends StepBase {
+  type: 'film';
+  title: string;
+  lead: string;
+  signals: number[];
+  points: number;
+  changes: number;
+  way: Quality[];
+  hint: string;
+  done: string;
+}
+
+/** A crowd before a shop: how many may come in each second? */
+export interface GateStep extends StepBase {
+  type: 'gate';
+  title: string;
+  lead: string;
+  fast: string;
+  slow: string;
+  hint: string;
+  done: string;
+}
+
 export type Step =
+  | FilmStep
+  | GateStep
   | SumStep
   | SearchStep
   | RaceStep
