@@ -1,0 +1,123 @@
+/* The picture, its people and their speech bubbles. */
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(light-dark(#d9ecf8, #2b3f66), light-dark(#f3f8fb, #3d5179));
+}
+.scene-art,
+.scene-art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene-art > svg {
+  padding: 8px 6px 4px;
+  overflow: visible;
+}
+.scene svg,
+.town-art svg {
+  font-family: 'Baloo 2', 'Overpass', Arial, sans-serif;
+}
+.mv {
+  transition:
+    transform 0.7s cubic-bezier(0.35, 0, 0.25, 1),
+    opacity 0.35s;
+}
+.po,
+.mn .hb,
+.mn .bk {
+  display: none;
+}
+.mn[data-pose='wait'] .wait,
+.mn[data-pose='reach'] .reach,
+.mn[data-pose='sad'] .sad,
+.mn[data-pose='happy'] .happy {
+  display: block;
+}
+.mn[data-turn='back'] .hf {
+  display: none;
+}
+.mn[data-turn='back'] .hb,
+.mn[data-turn='back'] .bk {
+  display: block;
+}
+.mn .bd,
+.mn .lg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mn .hd {
+  transition: transform 0.2s;
+  transform-origin: 0 -33px;
+}
+.mn[data-pose='sad'] .hd {
+  transform: rotate(9deg);
+}
+.bubble {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  pointer-events: none;
+  color: #14233a;
+  font:
+    700 16px/1.15 'Baloo 2',
+    'Overpass',
+    sans-serif;
+}
+.bubble span {
+  display: block;
+  max-width: 230px;
+  width: max-content;
+  padding: 7px 12px 5px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px #14233a2e;
+  animation: pop 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.bubble i {
+  position: absolute;
+  bottom: -5px;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 8px;
+  height: 7px;
+  border-radius: 2px;
+}
+/* the town grows with you */
+.town-art #t1,
+.town-art #t2,
+.town-art #t3,
+.town-art #t4,
+.town-art #t5,
+.town-art #t6,
+.town-art[data-built='false'] #t0 {
+  opacity: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .scene-art svg,
+  .town-art svg {
+    filter: brightness(0.9) saturate(1.03);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv,
+  .mn .hd {
+    transition: none;
+  }
+  .bubble span {
+    animation: none;
+  }
+}

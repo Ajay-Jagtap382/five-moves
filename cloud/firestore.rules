@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One record for each player. Only its owner can read or change it.
+    match /players/{player} {
+      allow get, delete: if request.auth != null && request.auth.uid == player;
+      allow create, update: if request.auth != null
+        && request.auth.uid == player
+        && request.resource.data.keys().hasOnly(['progress', 'changed'])
+        && request.resource.data.keys().hasAll(['progress', 'changed'])
+        && request.resource.data.progress is string
+        && request.resource.data.progress.size() < 500000
+        && request.resource.data.changed == request.time;
+    }
+    // Everything else stays closed.
+  }
+}

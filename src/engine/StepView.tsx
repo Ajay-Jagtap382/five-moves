@@ -1,0 +1,32 @@
+import { useDesk } from './play';
+import { DesignView } from './DesignView';
+import { CodeView, WriteView } from './java';
+import { AskView, ExplainView, FollowView, PickView, ReadView, SayView, TrimView } from './steps';
+import type { Step } from './types';
+
+/** Shows a step with the view that belongs to its type. */
+export function StepView({ step }: { step: Step }) {
+  const desk = useDesk();
+  switch (step.type) {
+    case 'read':
+      return <ReadView step={step} />;
+    case 'ask':
+      return <AskView step={step} />;
+    case 'follow':
+      return <FollowView step={step} />;
+    case 'design':
+      return <DesignView design={step.design} onDone={desk.next} />;
+    case 'pick':
+      return <PickView step={step} />;
+    case 'code':
+      return <CodeView step={step} />;
+    case 'write':
+      return <WriteView step={step} />;
+    case 'trim':
+      return <TrimView step={step} />;
+    case 'say':
+      return <SayView step={step} />;
+    case 'explain':
+      return <ExplainView step={step} />;
+  }
+}
