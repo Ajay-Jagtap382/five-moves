@@ -30,6 +30,17 @@ import { foodDelivery } from './stage3/7-food-delivery';
 import { rateLimiter } from './stage3/8-rate-limiter';
 import { fromNothing } from './stage3/9-from-nothing';
 import { hospital } from './stage3/10-hospital';
+import { oneTap } from './stage4/1-one-tap';
+import { requests } from './stage4/2-requests';
+import { moreServers } from './stage4/3-more-servers';
+import { tables } from './stage4/4-tables';
+import { reviews } from './stage4/5-reviews';
+import { index } from './stage4/6-index';
+import { numbers } from './stage4/7-numbers';
+import { saleDay } from './stage4/8-sale-day';
+import { allOrNothing } from './stage4/9-all-or-nothing';
+import { pictures } from './stage4/10-pictures';
+import { noticeBoard } from './stage4/11-notice-board';
 
 export const LEVELS: Level[] = [
   teaStall,
@@ -63,12 +74,23 @@ export const LEVELS: Level[] = [
   rateLimiter,
   fromNothing,
   hospital,
+  oneTap,
+  requests,
+  moreServers,
+  tables,
+  reviews,
+  index,
+  numbers,
+  saleDay,
+  allOrNothing,
+  pictures,
+  noticeBoard,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 
 /** The board of a level that is asked again later. */
 const mainDesign = (level: Level): Design => {
-  const step = level.steps.find((s) => s.type === 'design');
+  const step = level.steps.findLast((s) => s.type === 'design');
   return step?.type === 'design' ? step.design : level.twin;
 };
 

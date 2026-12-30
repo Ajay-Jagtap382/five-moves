@@ -104,7 +104,7 @@ export function Text({ children }: { children: string }) {
 }
 
 const JAVA =
-  /(\/\/.*|\/\*[^]*?\*\/|"[^"]*"|\b(?:class|interface|implements|extends|private|public|final|static|void|int|boolean|String|return|new|if|for|else|true|false|this|null|import|long|double|static|synchronized|throw|try|catch|switch|case|default|enum|record)\b)/;
+  /(\/\/.*|\/\*[^]*?\*\/|"[^"]*"|\b(?:class|interface|implements|extends|private|public|final|static|void|int|boolean|String|return|new|if|for|else|true|false|this|null|import|long|double|static|synchronized|throw|try|catch|switch|case|default|enum|record|SELECT|FROM|WHERE|AND|UPDATE|SET|INSERT|INTO|VALUES|CREATE|INDEX|UNIQUE|ON|GET|POST|BEGIN|COMMIT|ROLLBACK)\b)/;
 /** Java with quiet colours. */
 export function Java({ code }: { code: string }) {
   return (

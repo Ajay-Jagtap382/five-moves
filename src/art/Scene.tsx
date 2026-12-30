@@ -4,6 +4,7 @@ import { books, lift, plug, shoes, tea } from './scenes';
 import { counters, gym } from './scenes-more';
 import { board, chess, laundry, parking, post, tools, vending } from './scenes-stage2';
 import { cafe, cards, cinema, clinic, gate, kitchen } from './scenes-stage3';
+import { net } from './scenes-stage4';
 
 export const PLACES = {
   tea: () => tea(),
@@ -27,6 +28,7 @@ export const PLACES = {
   kitchen,
   gate,
   clinic,
+  net,
 };
 export type Place = keyof typeof PLACES;
 

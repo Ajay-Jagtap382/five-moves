@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLACES } from '../src/art/Scene';
 import type { Stage } from '../src/art/Stage';
+import { goodDesign } from '../src/engine/judge';
 import { goOn, raceStart } from '../src/engine/RaceView';
 import type { Design, Play, RaceStep, WorkStep } from '../src/engine/types';
 import { LEVELS } from '../src/levels';
@@ -75,6 +76,7 @@ describe('plays find their people', () => {
   const design = async (place: keyof typeof PLACES, d: Design, what: string) => {
     const here = d.place ?? place;
     await check(here, d.setup, what);
+    await check(here, d.picture?.(goodDesign(d)), what);
     for (const w of d.waves) await check(here, w.play, what);
     for (const f of d.facts) for (const x of Object.values(f.wrong)) await check(here, x.play, what);
     if (d.again) await design(here, d.again, what + ' again');

@@ -6,6 +6,7 @@ import { LEVELS } from '../levels';
 import { progress } from '../progress/store';
 import { go } from '../router';
 import { Table } from './Table';
+import { opening } from '../engine/judge';
 
 /** Plays a level from step to step, and remembers where you are. */
 export function LevelPage({ level }: { level: Level }) {
@@ -35,7 +36,7 @@ export function LevelPage({ level }: { level: Level }) {
       stepKey={`${level.id}/${at}`}
       move={step?.move}
       far={at / last}
-      setup={step?.setup ?? (step?.type === 'design' ? step.design.setup : undefined)}
+      setup={step?.setup ?? (step?.type === 'design' ? opening(step.design) : undefined)}
       onNext={next}
       onHelp={help}
     >

@@ -72,6 +72,10 @@ export interface Design {
   waves: Wave[];
   /** Runs before the first test, on a freshly drawn scene. */
   setup?: Play;
+  /** Draws what the player has chosen so far. The picture follows each choice. */
+  picture?: (placed: Placed) => Play;
+  /** What the choices cost for a day, and what the client can pay. */
+  coins?: { limit: number; count: (placed: Placed) => number };
   /** Only for boards where the player names the cards, so that any card may take any role. */
   judge?: (placed: Placed) => Failure[];
   passed: string;
@@ -243,7 +247,37 @@ export interface WorkStep extends StepBase {
   word: string;
 }
 
+/** Small sums. The player types a number, or a sum like 1000000 / 86400. */
+export interface SumStep extends StepBase {
+  type: 'sum';
+  title: string;
+  lead: string;
+  sums: {
+    ask: string;
+    unit: string;
+    answer: number;
+    /** How far off is still fine: 0.1 is ten percent. */
+    near: number;
+    low: string;
+    high: string;
+    means: string;
+  }[];
+}
+
+/** Find one card among many, by turning them. Sorted, it takes a handful of looks. */
+export interface SearchStep extends StepBase {
+  type: 'search';
+  title: string;
+  lead: string;
+  names: string[];
+  find: string;
+  sorted: boolean;
+  done: (looks: number) => string;
+}
+
 export type Step =
+  | SumStep
+  | SearchStep
   | RaceStep
   | WorkStep
   | ReadStep

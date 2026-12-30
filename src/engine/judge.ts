@@ -1,4 +1,4 @@
-import type { Design, Failure, Placed } from './types';
+import type { Design, Failure, Placed, Play } from './types';
 
 const ASIDE = 'aside';
 /** The place for facts that nobody needs. Every board has it. */
@@ -34,3 +34,11 @@ export function placesFor(design: Design, factId: string) {
   if (fact.choices) return fact.choices.map((c) => c.id);
   return [...design.cards!.map((c) => c.id), ASIDE];
 }
+
+/** What happens before a test: the scene as the level wants it, then the parts that were chosen. */
+export const opening =
+  (design: Design, placed: Placed = {}): Play =>
+  async (stage) => {
+    await design.picture?.(placed)(stage);
+    await design.setup?.(stage);
+  };

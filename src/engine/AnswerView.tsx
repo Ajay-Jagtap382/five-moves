@@ -1,7 +1,7 @@
 // One good answer, in four steps: compare, see why, say it, build it again.
 import { useState } from 'react';
 import type { Names } from './Board';
-import { NOBODY, goodDesign, judge } from './judge';
+import { NOBODY, goodDesign, judge, opening } from './judge';
 import { useDesk } from './play';
 import { SayIt } from './steps';
 import type { Design, Placed } from './types';
@@ -29,7 +29,7 @@ export function AnswerView({ design, placed, names, lastOne, onDone }: Props) {
     setActing(true);
     const wave = failures[0]?.wave ?? 0;
     const play = mine ? failures.find((f) => f.wave === wave && f.play)?.play : design.waves[wave].play;
-    if (await desk.act(design.setup)) if (play) await desk.more(play);
+    if (await desk.act(opening(design, mine ? placed : good))) if (play) await desk.more(play);
     setActing(false);
   };
 
@@ -75,7 +75,7 @@ export function AnswerView({ design, placed, names, lastOne, onDone }: Props) {
         <Foot
           label="Now say it aloud"
           onClick={() => {
-            void desk.act(design.setup);
+            void desk.act(opening(design, good));
             setPart('say');
           }}
         >

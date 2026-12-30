@@ -7,6 +7,7 @@ import { CHECK_AFTER, nextCheck } from '../progress/model';
 import { progress } from '../progress/store';
 import { go } from '../router';
 import { Table } from './Table';
+import { opening } from '../engine/judge';
 
 /** A few minutes on a later day: the same idea in another story, and nobody helps. */
 export function CheckPage({ level }: { level: Level }) {
@@ -30,7 +31,7 @@ export function CheckPage({ level }: { level: Level }) {
       stepKey={`check/${level.id}/${open}/${alone}`}
       move={open || alone !== null ? undefined : 'Place'}
       far={alone !== null ? 1 : open ? 0 : 0.4}
-      setup={design.setup}
+      setup={opening(design)}
       onNext={nothing}
       onHelp={nothing}
     >

@@ -3,6 +3,7 @@ import { DesignView } from './DesignView';
 import { CodeView, WriteView } from './java';
 import { AskView, ExplainView, FollowView, PickView, ReadView, SayView, TrimView } from './steps';
 import type { Step } from './types';
+import { SearchView, SumView } from './numbers';
 import { RaceView } from './RaceView';
 import { WorkView } from './WorkView';
 
@@ -28,6 +29,10 @@ export function StepView({ step }: { step: Step }) {
       return <TrimView step={step} />;
     case 'say':
       return <SayView step={step} />;
+    case 'sum':
+      return <SumView step={step} />;
+    case 'search':
+      return <SearchView step={step} />;
     case 'race':
       return <RaceView step={step} />;
     case 'work':

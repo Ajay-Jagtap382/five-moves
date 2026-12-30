@@ -637,3 +637,63 @@ pre {
 .result {
   scroll-margin-bottom: 100px;
 }
+
+/* ---- the map: coins, sums, and cards to turn */
+.coins {
+  margin: 0 0 8px;
+  padding: 4px 0;
+}
+/* The price stays in view while you choose. */
+.coins:has(+ .switch) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sheet);
+}
+.coins span {
+  display: inline-block;
+  padding: 7px 13px 5px;
+  border-radius: 99px;
+  background: var(--yellow);
+  color: var(--navy);
+}
+.coins.over span {
+  background: light-dark(#ffd9d2, #5a2420);
+  color: inherit;
+}
+.field.sum span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.field.sum input {
+  flex: 1;
+  min-width: 0;
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.deck button {
+  height: 40px;
+  text-align: center;
+  border: 0;
+  border-radius: 8px;
+  background: #1455c8;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  padding: 2px 0 0;
+  cursor: pointer;
+}
+.deck button.up {
+  background: light-dark(#e6edf6, #24344d);
+  color: inherit;
+}
+.deck button.hit {
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { AnswerView } from './AnswerView';
 import { Board, Switches } from './Board';
 import type { Names } from './Board';
-import { NOBODY, firstBroken, judge } from './judge';
+import { NOBODY, firstBroken, judge, opening } from './judge';
 import { useDesk } from './play';
 import { SmallerProblem } from './Smaller';
 import type { Design, Failure, Placed } from './types';
@@ -62,7 +62,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
     setPhase('run');
     setTests(tests + 1);
     setSeen([...seen, signature]);
-    if (!(await desk.act(design.setup, tests ? 0.7 : 1))) return;
+    if (!(await desk.act(opening(design, placed), tests ? 0.7 : 1))) return;
     for (let i = 0; i < holds; i++) {
       const fails = now.length > 0 && now[0].wave === i;
       setMarks((m) => [...m.slice(0, i), 'on']);
@@ -83,7 +83,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
   };
 
   const change = () => {
-    void desk.act(design.setup);
+    void desk.act(opening(design, placed));
     setPhase('place');
   };
   const openAnswer = () => {
@@ -100,7 +100,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
     setSeen([]);
     setTests(0);
     setPhase('place');
-    void desk.act(design.again.setup);
+    void desk.act(opening(design.again));
   };
 
   if (phase === 'answer') {
@@ -259,6 +259,14 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
     );
   }
 
+  const cost = design.coins?.count(placed) ?? 0;
+  const coins = design.coins && (
+    <p className={`coins ${cost > design.coins.limit ? 'over' : ''}`} role="status">
+      <span>
+        <b>{cost}</b> of {design.coins.limit} coins a day
+      </span>
+    </p>
+  );
   return (
     <>
       <h2>
@@ -276,7 +284,18 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
           onName={(c, n) => setNames((x) => ({ ...x, [c]: n }))}
         />
       ) : (
-        <Switches design={design} placed={placed} onPlace={(f, c) => setPlaced((p) => ({ ...p, [f]: c }))} />
+        <>
+          {coins}
+          <Switches
+            design={design}
+            placed={placed}
+            onPlace={(f, c) => {
+              const next = { ...placed, [f]: c };
+              setPlaced(next);
+              if (design.picture) void desk.act(design.picture(next));
+            }}
+          />
+        </>
       )}
       <Foot
         label={
