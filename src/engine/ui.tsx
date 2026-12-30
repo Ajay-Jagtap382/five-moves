@@ -1,5 +1,5 @@
 // Small parts that many steps share.
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 /** The one blue button. It always stands at the bottom. */
 export function Foot({
@@ -35,8 +35,14 @@ export function Quiet({ children, onClick }: { children: ReactNode; onClick: () 
 
 /** A result: a small mark, then plain words. */
 export function Result({ ok, children }: { ok: boolean; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  // On a phone it may be below the fold, behind the button.
+  useEffect(() => {
+    // In braces: some browsers give back a promise, and React would take it for a clean-up.
+    void box.current?.scrollIntoView({ block: 'nearest' });
+  }, [children]);
   return (
-    <div className={ok ? 'result ok' : 'result no'} role="status">
+    <div ref={box} className={ok ? 'result ok' : 'result no'} role="status">
       <i aria-hidden="true">{ok ? '✓' : '✕'}</i>
       <div>{children}</div>
     </div>
@@ -82,30 +88,30 @@ export function Option({
 export function Text({ children }: { children: string }) {
   return (
     <>
-      {children
-        .split(/(`[^`]+`|\*\*[^*]+\*\*)/)
-        .map((part, i) =>
-          part.startsWith('`') ? (
-            <code key={i}>{part.slice(1, -1)}</code>
-          ) : part.startsWith('**') ? (
-            <b key={i}>{part.slice(2, -2)}</b>
-          ) : (
-            part
-          ),
-        )}
+      {children.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith('`') ? (
+          <code key={i}>{part.slice(1, -1)}</code>
+        ) : part.startsWith('**') ? (
+          <b key={i}>
+            <Text>{part.slice(2, -2)}</Text>
+          </b>
+        ) : (
+          part
+        ),
+      )}
     </>
   );
 }
 
 const JAVA =
-  /(\/\/.*|"[^"]*"|\b(?:class|interface|implements|extends|private|public|final|static|void|int|boolean|String|return|new|if|for|else|true|false|this|null|import)\b)/;
+  /(\/\/.*|\/\*[^]*?\*\/|"[^"]*"|\b(?:class|interface|implements|extends|private|public|final|static|void|int|boolean|String|return|new|if|for|else|true|false|this|null|import|long|double|static|synchronized|throw|try|catch|switch|case|default|enum|record)\b)/;
 /** Java with quiet colours. */
 export function Java({ code }: { code: string }) {
   return (
     <>
       {code.split(JAVA).map((part, i) => {
         if (i % 2 === 0) return part;
-        const kind = part.startsWith('//') ? 'note' : part.startsWith('"') ? 'text' : 'word';
+        const kind = /^\/[/*]/.test(part) ? 'note' : part.startsWith('"') ? 'text' : 'word';
         return (
           <span key={i} className={`java-${kind}`}>
             {part}

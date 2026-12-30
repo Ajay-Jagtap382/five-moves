@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Smaller } from './types';
-import { Foot, Result } from './ui';
+import { Foot, Result, Text } from './ui';
 
 /** The third fail: the same decision, with everything else taken away. */
 export function SmallerProblem({
@@ -26,8 +26,12 @@ export function SmallerProblem({
             className={`card big ${chosen === i ? (o.right ? 'right' : 'wrong') : ''}`}
             onClick={() => !option?.right && setChosen(i)}
           >
-            <b>{o.label}</b>
-            <small>{o.note}</small>
+            <b>
+              <Text>{o.label}</Text>
+            </b>
+            <small>
+              <Text>{o.note}</Text>
+            </small>
           </button>
         ))}
       </div>

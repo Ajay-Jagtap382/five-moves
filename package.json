@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint src tests",
     "test": "vitest run",
+    "java": "node java/check.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -42,6 +42,14 @@ const WORDS: [string, string, string][] = [
   ['throw', 'stop here with an error', '2.7'],
   ['static', 'belongs to the class, not to one object', '2.7'],
   ['record', 'a small class, where equal values count as the same', '2.10'],
+  ['continue', 'go on with the next one in the loop', '3.2'],
+  ['long', 'a whole number with more room than int', '3.2'],
+  ['thread', 'one worker that runs your code', '3.5'],
+  ['synchronized', 'one worker at a time', '3.5'],
+  ['Instant', 'a moment, with date and time', '3.6'],
+  ['EnumSet', 'a small Set for the values of an enum', '3.7'],
+  ['compute', 'change one entry of a Map in one step', '3.8'],
+  ['PriorityQueue', 'a line where the most important comes out first', '3.10'],
 ];
 
 function Sheet() {

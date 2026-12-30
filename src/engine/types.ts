@@ -211,7 +211,41 @@ export interface ExplainStep extends StepBase {
   good: string;
 }
 
+/** What two workers share, by name. It is shown while they work. */
+export type Shared = Record<string, string | number>;
+/**
+ * Two workers run code at the same time, and the player says who goes next.
+ * It shows what a lock is for, without any Java running.
+ */
+export interface RaceStep extends StepBase {
+  type: 'race';
+  title: string;
+  lead: string;
+  workers: [{ name: string; lines: string[] }, { name: string; lines: string[] }];
+  shared: Shared;
+  /** Runs one line. Undefined means: this worker has to wait. `skip` ends this worker's work. */
+  run: (worker: number, line: number, now: Shared) => { now: Shared; skip?: boolean } | undefined;
+  /** Called when both are done, or when both wait. */
+  end: (now: Shared, stuck: boolean) => { ok: boolean; says: string };
+  /** One order that gets there, by worker. */
+  way: number[];
+  hint: string;
+}
+
+/** A Java file with tests, for the player's own editor. When all are green, it prints a word. */
+export interface WorkStep extends StepBase {
+  type: 'work';
+  title: string;
+  lead: string;
+  /** The file as the player gets it, and our own version of the player's part. */
+  file: string;
+  answer: string;
+  word: string;
+}
+
 export type Step =
+  | RaceStep
+  | WorkStep
   | ReadStep
   | AskStep
   | FollowStep

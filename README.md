@@ -22,19 +22,21 @@ You need Node 22 or newer.
 npm install
 npm run dev      # play it at the address it prints
 npm test         # rules, levels and progress
+npm run java     # every Java task: red at the start, green with our answer (needs Java 17)
 npm run build    # the website, in dist/
 ```
 
 ## Where things are
 
-| Folder         | What is in it                                            |
-| -------------- | -------------------------------------------------------- |
-| `src/levels`   | The levels, as data: story, facts, tests, hints, answers |
-| `src/engine`   | What plays a level: the board, the judge, the steps      |
-| `src/art`      | The town and its people, drawn in SVG by code            |
-| `src/progress` | Saving, joining two devices, and the cloud               |
-| `cloud`        | The rules that protect each player's record              |
-| `tests`        | Tests                                                    |
+| Folder         | What is in it                                               |
+| -------------- | ----------------------------------------------------------- |
+| `src/levels`   | The levels, as data: story, facts, tests, hints, answers    |
+| `src/engine`   | What plays a level: the board, the judge, the steps         |
+| `src/art`      | The town and its people, drawn in SVG by code               |
+| `src/progress` | Saving, joining two devices, and the cloud                  |
+| `cloud`        | The rules that protect each player's record                 |
+| `java`         | The Java files of stage 3, with their tests and our answers |
+| `tests`        | Tests                                                       |
 
 To add a level, write a file in `src/levels` and add it to `src/levels/index.ts`. The tests check that its good answer holds, and that every wrong placement gets a reply.
 

@@ -53,7 +53,10 @@ export function AnswerView({ design, placed, names, lastOne, onDone }: Props) {
         {failures.length === 0 && <p>Yours holds too. Then the difference is only taste.</p>}
         {failures.map((f) => (
           <Result ok={false} key={f.fact}>
-            <b>{f.see}</b> <Text>{f.why}</Text>
+            <b>
+              <Text>{f.see}</Text>
+            </b>{' '}
+            <Text>{f.why}</Text>
           </Result>
         ))}
         <div className="pair">
@@ -95,7 +98,7 @@ export function AnswerView({ design, placed, names, lastOne, onDone }: Props) {
               .filter((f) => where[f.id] === c.id)
               .map((f) => (
                 <span key={f.id} className={`fact ${wrong.has(f.id) ? (mine ? 'bad' : 'good') : 'dim'}`}>
-                  {f.label}
+                  <Text>{f.label}</Text>
                 </span>
               ))}
           </div>
@@ -119,9 +122,17 @@ export function AnswerView({ design, placed, names, lastOne, onDone }: Props) {
             const name = (id: string) => f.choices!.find((c) => c.id === id)?.label ?? 'Not decided';
             return (
               <div key={f.id} className={wrong.has(f.id) ? 'differs' : ''}>
-                <dt>{f.label}</dt>
-                {wrong.has(f.id) && <dd className="mine">{name(placed[f.id])}</dd>}
-                <dd>{name(good[f.id])}</dd>
+                <dt>
+                  <Text>{f.label}</Text>
+                </dt>
+                {wrong.has(f.id) && (
+                  <dd className="mine">
+                    <Text>{name(placed[f.id])}</Text>
+                  </dd>
+                )}
+                <dd>
+                  <Text>{name(good[f.id])}</Text>
+                </dd>
               </div>
             );
           })}

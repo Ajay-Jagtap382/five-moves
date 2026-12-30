@@ -3,6 +3,8 @@ import { DesignView } from './DesignView';
 import { CodeView, WriteView } from './java';
 import { AskView, ExplainView, FollowView, PickView, ReadView, SayView, TrimView } from './steps';
 import type { Step } from './types';
+import { RaceView } from './RaceView';
+import { WorkView } from './WorkView';
 
 /** Shows a step with the view that belongs to its type. */
 export function StepView({ step }: { step: Step }) {
@@ -26,6 +28,10 @@ export function StepView({ step }: { step: Step }) {
       return <TrimView step={step} />;
     case 'say':
       return <SayView step={step} />;
+    case 'race':
+      return <RaceView step={step} />;
+    case 'work':
+      return <WorkView step={step} />;
     case 'explain':
       return <ExplainView step={step} />;
   }

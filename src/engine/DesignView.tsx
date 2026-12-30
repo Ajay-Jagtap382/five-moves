@@ -137,7 +137,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
         <div className="options">
           {design.waves.map((w, i) => (
             <Option key={w.name} onClick={() => void test(i)}>
-              {i + 1}. {w.name}
+              {i + 1}. <Text>{w.name}</Text>
             </Option>
           ))}
           <Option onClick={() => void test(holds)}>It holds in all {holds}</Option>
@@ -156,7 +156,7 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
         <ol className="waves">
           {design.waves.map((w, i) => (
             <li key={w.name} className={marks[i] ?? ''}>
-              {w.name}
+              <Text>{w.name}</Text>
             </li>
           ))}
         </ol>
@@ -169,13 +169,17 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
   if (phase === 'cause') {
     return (
       <>
-        <h2>{broken[0].see}</h2>
+        <h2>
+          <Text>{broken[0].see}</Text>
+        </h2>
         <p>{guess === broken[0].wave ? 'You saw that coming. ' : ''}Which of your decisions caused it?</p>
         <div className="options wrap">
           {design.facts.map((f) => (
             <Option key={f.id} state={missed.includes(f.id) ? 'wrong' : 'idle'} onClick={() => blame(f.id)}>
-              {f.label}
-              <em>{labelOf(f.id)}</em>
+              <Text>{f.label}</Text>
+              <em>
+                <Text>{labelOf(f.id)}</Text>
+              </em>
             </Option>
           ))}
         </div>
@@ -196,9 +200,9 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
       <>
         <h2>You found it</h2>
         <Result ok={false}>
-          {broken.find((f) => f.fact === cause)!.see}{' '}
+          <Text>{broken.find((f) => f.fact === cause)!.see}</Text>{' '}
           <b>
-            {fact.label}: {labelOf(cause)}.
+            <Text>{fact.label}</Text>: <Text>{labelOf(cause)}</Text>.
           </b>
         </Result>
         {showHint ? (
@@ -240,7 +244,9 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
         </p>
         {design.others?.map((o) => (
           <details key={o.name}>
-            <summary>{o.name}</summary>
+            <summary>
+              <Text>{o.name}</Text>
+            </summary>
             <p>
               <Text>{o.text}</Text>
             </p>
@@ -255,7 +261,9 @@ export function DesignView({ design: first, onDone, doneLabel = 'Go on' }: Props
 
   return (
     <>
-      <h2>{design.title}</h2>
+      <h2>
+        <Text>{design.title}</Text>
+      </h2>
       <p>
         <Text>{design.lead}</Text>
       </p>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NOBODY } from './judge';
 import type { Design, Placed } from './types';
-import { Option } from './ui';
+import { Option, Text } from './ui';
 
 export type Names = Record<string, string>;
 
@@ -71,8 +71,14 @@ export function Board({ design, placed, names, onPlace, onName }: Props) {
                 }}
                 disabled={!picked}
               >
-                <b>{card.name}</b>
-                {card.note && <small>{card.note}</small>}
+                <b>
+                  <Text>{card.name}</Text>
+                </b>
+                {card.note && (
+                  <small>
+                    <Text>{card.note}</Text>
+                  </small>
+                )}
               </button>
             ) : (
               <div className="card-head">
@@ -89,7 +95,9 @@ export function Board({ design, placed, names, onPlace, onName }: Props) {
                   autoComplete="off"
                   spellCheck={false}
                 />
-                <small>{card.note}</small>
+                <small>
+                  <Text>{card.note}</Text>
+                </small>
               </div>
             )}
             {design.facts.filter((f) => placed[f.id] === card.id).map((f) => fact(f.id, f.label, card.id))}
@@ -106,7 +114,9 @@ export function Switches({ design, placed, onPlace }: Pick<Props, 'design' | 'pl
     <>
       {design.facts.map((f) => (
         <fieldset key={f.id} className="switch">
-          <legend>{f.label}</legend>
+          <legend>
+            <Text>{f.label}</Text>
+          </legend>
           <div className="options tight">
             {f.choices!.map((c) => (
               <Option
@@ -114,7 +124,7 @@ export function Switches({ design, placed, onPlace }: Pick<Props, 'design' | 'pl
                 state={placed[f.id] === c.id ? 'picked' : 'idle'}
                 onClick={() => onPlace(f.id, c.id)}
               >
-                {c.label}
+                <Text>{c.label}</Text>
               </Option>
             ))}
           </div>

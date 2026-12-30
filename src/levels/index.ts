@@ -20,6 +20,16 @@ import { patternShelf } from './stage2/9-pattern-shelf';
 import { liftSystem } from './stage2/10-lift';
 import { laundryShop } from './stage2/11-laundry';
 import { chessClock } from './stage2/12-chess-clock';
+import { workbench } from './stage3/1-workbench';
+import { splitwise } from './stage3/2-splitwise';
+import { chain } from './stage3/3-chain';
+import { lru } from './stage3/4-lru';
+import { oneSeat } from './stage3/5-one-seat';
+import { movieBooking } from './stage3/6-movie-booking';
+import { foodDelivery } from './stage3/7-food-delivery';
+import { rateLimiter } from './stage3/8-rate-limiter';
+import { fromNothing } from './stage3/9-from-nothing';
+import { hospital } from './stage3/10-hospital';
 
 export const LEVELS: Level[] = [
   teaStall,
@@ -43,6 +53,16 @@ export const LEVELS: Level[] = [
   liftSystem,
   laundryShop,
   chessClock,
+  workbench,
+  splitwise,
+  chain,
+  lru,
+  oneSeat,
+  movieBooking,
+  foodDelivery,
+  rateLimiter,
+  fromNothing,
+  hospital,
 ];
 export const findLevel = (id: string) => LEVELS.find((l) => l.id === id);
 

@@ -19,7 +19,9 @@ export function ReadView({ step }: { step: ReadStep }) {
   const desk = useDesk();
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       {step.text.map((line) => (
         <p key={line}>
           <Text>{line}</Text>
@@ -65,7 +67,9 @@ export function AskView({ step }: { step: AskStep }) {
   if (stage === 'own' && step.own) {
     return (
       <>
-        <h2>{step.title}</h2>
+        <h2>
+          <Text>{step.title}</Text>
+        </h2>
         <p>{step.own.lead}</p>
         <label className="field">
           Your question
@@ -129,7 +133,11 @@ export function AskView({ step }: { step: AskStep }) {
                 ' Nobody told you that, and it isn’t true here.'
               : notes.bad}
         </Result>
-        {!complete && fails > 1 && <Hint>{notes.hint}</Hint>}
+        {!complete && fails > 1 && (
+          <Hint>
+            <Text>{notes.hint}</Text>
+          </Hint>
+        )}
         {complete && <p>{step.own && `Yours was: “${mine.trim()}” ${step.own.compare}`}</p>}
         <Foot
           label={complete ? 'Go on' : fails > 2 ? 'Try a smaller one' : 'Ask again'}
@@ -167,7 +175,9 @@ export function AskView({ step }: { step: AskStep }) {
   const left = step.pick - asked.length;
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       <p>{step.lead}</p>
       <div className="options">
         {step.questions.map((q, i) => {
@@ -242,7 +252,9 @@ export function FollowView({ step }: { step: FollowStep }) {
 
   return (
     <>
-      <h2>{stop.title}</h2>
+      <h2>
+        <Text>{stop.title}</Text>
+      </h2>
       <p>{stop.question}</p>
       <div className="options wrap">
         {options.map((o) => (
@@ -252,11 +264,15 @@ export function FollowView({ step }: { step: FollowStep }) {
             disabled={found && !o.right}
             onClick={() => !found && tap(o.i)}
           >
-            {o.label}
+            <Text>{o.label}</Text>
           </Option>
         ))}
       </div>
-      {last !== null && <Result ok={false}>{stop.options[last].says}</Result>}
+      {last !== null && (
+        <Result ok={false}>
+          <Text>{stop.options[last].says ?? ''}</Text>
+        </Result>
+      )}
       <div className="slip">
         <small>What we must write down</small>
         <div className="tray">
@@ -264,7 +280,7 @@ export function FollowView({ step }: { step: FollowStep }) {
             .filter((_, i) => step.stops[i].note !== false)
             .map((g) => (
               <span className="fact" key={g}>
-                {g}
+                <Text>{g}</Text>
               </span>
             ))}
         </div>
@@ -298,7 +314,9 @@ export function PickView({ step }: { step: PickStep }) {
   };
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       {step.lead && (
         <p>
           <Text>{step.lead}</Text>
@@ -352,15 +370,21 @@ export function TrimView({ step }: { step: TrimStep }) {
   };
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       <p>{ready ? step.done : step.lead}</p>
       <div className="parts">
         {step.parts
           .filter((p) => !gone.includes(p.name))
           .map((p) => (
             <button key={p.name} type="button" className="part" disabled={ready} onClick={() => take(p.name)}>
-              <b>{p.name}</b>
-              <small>{p.note}</small>
+              <b>
+                <Text>{p.name}</Text>
+              </b>
+              <small>
+                <Text>{p.note}</Text>
+              </small>
             </button>
           ))}
       </div>
@@ -370,7 +394,11 @@ export function TrimView({ step }: { step: TrimStep }) {
           {lastPart.says}
         </Result>
       )}
-      {!ready && wrong > 1 && <Hint>{step.hint}</Hint>}
+      {!ready && wrong > 1 && (
+        <Hint>
+          <Text>{step.hint}</Text>
+        </Hint>
+      )}
       <Foot
         label={ready ? 'Go on' : `${extra.length - gone.length} can still go`}
         disabled={!ready}
@@ -537,7 +565,9 @@ export function ExplainView({ step }: { step: ExplainStep }) {
         </div>
         <div className="quote good">
           <small>One good answer</small>
-          <p>{step.good}</p>
+          <p>
+            <Text>{step.good}</Text>
+          </p>
         </div>
         <p className="small">
           Look for three things in yours: a choice, a reason from this story, and a cost.
@@ -550,7 +580,9 @@ export function ExplainView({ step }: { step: ExplainStep }) {
   }
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       <p>{step.lead}</p>
       <label className="field">
         Your words

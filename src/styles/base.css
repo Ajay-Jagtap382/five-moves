@@ -199,7 +199,8 @@ pre {
 
 /* While you build, the cards need the room. */
 @media (max-width: 899px) and (max-height: 800px) {
-  .table:has(.cards) {
+  .table:has(.cards),
+  .table:has(.workers) {
     grid-template-rows: auto minmax(110px, 20svh) minmax(0, 1fr);
   }
 }

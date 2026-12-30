@@ -120,3 +120,11 @@ export const decide = (
   ...put(id, label, good, hint, wrong, smaller, alsoGood),
   choices: choices.map(([choice, text]) => ({ id: choice, label: text })),
 });
+
+/** A smaller problem without notes: the story, the right way and the others, each as [label, reply]. */
+export const tiny = (story: string, right: [string, string], ...others: [string, string][]): Smaller =>
+  small(
+    story,
+    [right[0], '', right[1]],
+    ...others.map(([label, says]): [string, string, string] => [label, '', says]),
+  );

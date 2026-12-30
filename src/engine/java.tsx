@@ -26,7 +26,9 @@ export function CodeView({ step }: { step: CodeStep }) {
   };
   return (
     <>
-      <h2>{step.title}</h2>
+      <h2>
+        <Text>{step.title}</Text>
+      </h2>
       <p>
         <Text>{done ? step.done : step.lead}</Text>
       </p>
